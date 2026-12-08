@@ -1,12 +1,8 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField
-from wtforms.validators import DataRequired, Email
-
+from wtforms import PasswordField, StringField, SubmitField
+from wtforms.validators import DataRequired, Email  # <--- Asegúrate de incluir Email aquí
 
 class ContactoForm(FlaskForm):
-    nombre = StringField(
-        "Nombre", validators=[DataRequired(message="Escribe tu nombre")]
-    )
     correo = StringField(
         "Correo",
         validators=[
@@ -14,4 +10,7 @@ class ContactoForm(FlaskForm):
             Email(message="Escribe un correo válido, por ejemplo ana@correo.com"),
         ],
     )
-    enviar = SubmitField("Enviar")
+    password = PasswordField(
+        "Contraseña", validators=[DataRequired(message="Escribe tu contraseña")]
+    )
+    enviar = SubmitField("Iniciar Sesión")
